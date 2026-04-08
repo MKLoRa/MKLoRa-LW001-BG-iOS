@@ -22,7 +22,7 @@
 #import "MKTextSwitchCell.h"
 #import "MKNormalTextCell.h"
 #import "MKTextButtonCell.h"
-#import "MKAlertController.h"
+#import "MKAlertView.h"
 
 #import "MKBGBleSettingsDataModel.h"
 
@@ -232,26 +232,23 @@ MKTextButtonCellDelegate>
 }
 
 - (void)configConnectEnable:(BOOL)connect{
-    NSString *msg = (connect ? @"Are you sure to make the device connectable?" : @"Are you sure to make the device unconnectable?");
-    MKAlertController *alertView = [MKAlertController alertControllerWithTitle:@"Warning!"
-                                                                       message:msg
-                                                                preferredStyle:UIAlertControllerStyleAlert];
-    alertView.notificationName = @"mk_bg_needDismissAlert";
     @weakify(self);
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
         @strongify(self);
         [self.tableView mk_reloadSection:2 withRowAnimation:UITableViewRowAnimationNone];
     }];
-    [alertView addAction:cancelAction];
-    UIAlertAction *moreAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
         @strongify(self);
         MKTextSwitchCellModel *cellModel = self.section2List[0];
         cellModel.isOn = connect;
         self.dataModel.connectable = connect;
     }];
-    [alertView addAction:moreAction];
-    
-    [self presentViewController:alertView animated:YES completion:nil];
+    NSString *msg = (connect ? @"Are you sure to make the device connectable?" : @"Are you sure to make the device unconnectable?");
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Warning!" message:msg notificationName:@"mk_bg_needDismissAlert"];
 }
 
 #pragma mark - updateCellModels

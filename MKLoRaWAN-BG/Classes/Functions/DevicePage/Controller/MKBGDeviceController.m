@@ -19,7 +19,7 @@
 #import "MKNormalTextCell.h"
 #import "MKTextSwitchCell.h"
 #import "MKTextButtonCell.h"
-#import "MKAlertController.h"
+#import "MKAlertView.h"
 #import "MKTableSectionLineHeader.h"
 
 #import "MKBGConnectModel.h"
@@ -63,10 +63,6 @@ mk_textSwitchCellDelegate>
 @property (nonatomic, strong)NSMutableArray *headerList;
 
 @property (nonatomic, strong)MKBGDevicePageModel *dataModel;
-
-@property (nonatomic, strong)UITextField *passwordTextField;
-
-@property (nonatomic, strong)UITextField *confirmTextField;
 
 @property (nonatomic, copy)NSString *passwordAsciiStr;
 
@@ -410,21 +406,19 @@ mk_textSwitchCellDelegate>
 #pragma mark - 恢复出厂设置
 
 - (void)factoryReset{
-    NSString *msg = @"After factory reset,all the data will be reseted to the factory values.";
-    MKAlertController *alertView = [MKAlertController alertControllerWithTitle:@"Factory Reset"
-                                                                       message:msg
-                                                                preferredStyle:UIAlertControllerStyleAlert];
-    alertView.notificationName = @"mk_bg_needDismissAlert";
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil];
-    [alertView addAction:cancelAction];
     @weakify(self);
-    UIAlertAction *moreAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
+    }];
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
         @strongify(self);
         [self sendResetCommandToDevice];
     }];
-    [alertView addAction:moreAction];
-    
-    [self presentViewController:alertView animated:YES completion:nil];
+    NSString *msg = @"After factory reset,all the data will be reseted to the factory values.";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Factory Reset" message:msg notificationName:@"mk_bg_needDismissAlert"];
 }
 
 - (void)sendResetCommandToDevice{
@@ -443,86 +437,43 @@ mk_textSwitchCellDelegate>
 #pragma mark - 设置密码
 - (void)configPassword{
     @weakify(self);
-    NSString *msg = @"Note:The password should be 8 characters.";
-    MKAlertController *alertView = [MKAlertController alertControllerWithTitle:@"Change Password"
-                                                                       message:msg
-                                                                preferredStyle:UIAlertControllerStyleAlert];
-    alertView.notificationName = @"mk_bg_needDismissAlert";
-    [alertView addTextFieldWithConfigurationHandler:^(UITextField *textField) {
-        @strongify(self);
-        self.passwordTextField = nil;
-        self.passwordTextField = textField;
-        self.passwordAsciiStr = @"";
-        [self.passwordTextField setPlaceholder:@"Enter new password"];
-        [self.passwordTextField addTarget:self
-                                   action:@selector(passwordTextFieldValueChanged:)
-                         forControlEvents:UIControlEventEditingChanged];
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
     }];
-    [alertView addTextFieldWithConfigurationHandler:^(UITextField *textField) {
-        @strongify(self);
-        self.confirmTextField = nil;
-        self.confirmTextField = textField;
-        self.confirmAsciiStr = @"";
-        [self.confirmTextField setPlaceholder:@"Enter new password again"];
-        [self.confirmTextField addTarget:self
-                                  action:@selector(passwordTextFieldValueChanged:)
-                        forControlEvents:UIControlEventEditingChanged];
-    }];
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil];
-    [alertView addAction:cancelAction];
-    UIAlertAction *moreAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
         @strongify(self);
         [self setPasswordToDevice];
     }];
-    [alertView addAction:moreAction];
+    MKAlertViewTextField *passwordField = [[MKAlertViewTextField alloc] initWithTextValue:@""
+                                                                              placeholder:@"Enter new password"
+                                                                            textFieldType:mk_normal
+                                                                                maxLength:8
+                                                                                  handler:^(NSString * _Nonnull text) {
+        @strongify(self);
+        self.passwordAsciiStr = text;
+    }];
     
-    [self presentViewController:alertView animated:YES completion:nil];
-}
-
-- (void)passwordTextFieldValueChanged:(UITextField *)textField{
-    NSString *inputValue = textField.text;
-    if (!ValidStr(inputValue)) {
-        textField.text = @"";
-        if (textField == self.passwordTextField) {
-            self.passwordAsciiStr = @"";
-        }else if (textField == self.confirmTextField) {
-            self.confirmAsciiStr = @"";
-        }
-        return;
-    }
-    NSInteger strLen = inputValue.length;
-    NSInteger dataLen = [inputValue dataUsingEncoding:NSUTF8StringEncoding].length;
+    MKAlertViewTextField *confirmField = [[MKAlertViewTextField alloc] initWithTextValue:@""
+                                                                             placeholder:@"Enter new password again"
+                                                                           textFieldType:mk_normal
+                                                                               maxLength:8
+                                                                                 handler:^(NSString * _Nonnull text) {
+        @strongify(self);
+        self.confirmAsciiStr = text;
+    }];
     
-    NSString *currentStr = @"";
-    if (textField == self.passwordTextField) {
-        currentStr = self.passwordAsciiStr;
-    }else {
-        currentStr = self.confirmAsciiStr;
-    }
-    if (dataLen == strLen) {
-        //当前输入是ascii字符
-        currentStr = inputValue;
-    }
-    if (currentStr.length > 8) {
-        textField.text = [currentStr substringToIndex:8];
-        if (textField == self.passwordTextField) {
-            self.passwordAsciiStr = [currentStr substringToIndex:8];
-        }else {
-            self.confirmAsciiStr = [currentStr substringToIndex:8];
-        }
-    }else {
-        textField.text = currentStr;
-        if (textField == self.passwordTextField) {
-            self.passwordAsciiStr = currentStr;
-        }else {
-            self.confirmAsciiStr = currentStr;
-        }
-    }
+    NSString *msg = @"Note:The password should be 8 characters.";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView addTextField:passwordField];
+    [alertView addTextField:confirmField];
+    [alertView showAlertWithTitle:@"Change Password" message:msg notificationName:@"mk_bg_needDismissAlert"];
 }
 
 - (void)setPasswordToDevice{
-    NSString *password = self.passwordTextField.text;
-    NSString *confirmpassword = self.confirmTextField.text;
+    NSString *password = self.passwordAsciiStr;
+    NSString *confirmpassword = self.confirmAsciiStr;
     if (!ValidStr(password) || !ValidStr(confirmpassword) || password.length != 8 || confirmpassword.length != 8) {
         [self.view showCentralToast:@"The password should be 8 characters.Please try again."];
         return;
@@ -545,24 +496,21 @@ mk_textSwitchCellDelegate>
 
 #pragma mark - 开关机
 - (void)powerOff{
-    NSString *msg = @"Are you sure to turn off the device? Please make sure the device has a button to turn on!";
-    MKAlertController *alertView = [MKAlertController alertControllerWithTitle:@"Warning!"
-                                                                       message:msg
-                                                                preferredStyle:UIAlertControllerStyleAlert];
-    alertView.notificationName = @"mk_bg_needDismissAlert";
     @weakify(self);
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
         @strongify(self);
         [self.tableView mk_reloadSection:8 withRowAnimation:UITableViewRowAnimationNone];
     }];
-    [alertView addAction:cancelAction];
-    UIAlertAction *moreAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
         @strongify(self);
         [self commandPowerOff];
     }];
-    [alertView addAction:moreAction];
-    
-    [self presentViewController:alertView animated:YES completion:nil];
+    NSString *msg = @"Are you sure to turn off the device? Please make sure the device has a button to turn on!";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Warning!" message:msg notificationName:@"mk_mt_needDismissAlert"];
 }
 
 - (void)commandPowerOff{

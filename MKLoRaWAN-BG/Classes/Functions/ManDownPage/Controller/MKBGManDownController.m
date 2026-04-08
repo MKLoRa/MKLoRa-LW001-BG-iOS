@@ -19,7 +19,7 @@
 #import "MKHudManager.h"
 #import "MKTextFieldCell.h"
 #import "MKTextSwitchCell.h"
-#import "MKAlertController.h"
+#import "MKAlertView.h"
 
 #import "MKBGTextButtonCell.h"
 
@@ -41,7 +41,7 @@ MKBGTextButtonCellDelegate>
 
 @property (nonatomic, strong)MKBGManDownDataModel *dataModel;
 
-@property (nonatomic, strong)MKAlertController *alertView;
+@property (nonatomic, strong)MKAlertView *alertView;
 
 @end
 
@@ -141,7 +141,9 @@ MKBGTextButtonCellDelegate>
 - (void)bg_textButtonCell_buttonAction:(NSInteger)index {
     if (index == 0) {
         //Idle Status
-        [self presentViewController:self.alertView animated:YES completion:nil];
+        [self.alertView showAlertWithTitle:@"Reset Idle Status"
+                                   message:@"Whether to confirm the reset"
+                          notificationName:@"mk_bg_needDismissAlert"];
         return;
     }
 }
@@ -277,22 +279,18 @@ MKBGTextButtonCellDelegate>
     return _dataModel;
 }
 
-- (MKAlertController *)alertView {
+- (MKAlertView *)alertView {
     if (!_alertView) {
-        _alertView = [MKAlertController alertControllerWithTitle:@"Reset Idle Status"
-                                                         message:@"Whether to confirm the reset"
-                                                  preferredStyle:UIAlertControllerStyleAlert];
-        _alertView.notificationName = @"mk_bg_needDismissAlert";
-        UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
-            
-        }];
-        [_alertView addAction:cancelAction];
         @weakify(self);
-        UIAlertAction *moreAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
+        }];
+        MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
             @strongify(self);
             [self resetIdleStatus];
         }];
-        [_alertView addAction:moreAction];
+        _alertView = [[MKAlertView alloc] init];
+        [_alertView addAction:cancelAction];
+        [_alertView addAction:confirmAction];
     }
     return _alertView;
 }
