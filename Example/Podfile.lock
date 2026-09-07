@@ -446,80 +446,62 @@ PODS:
     - MJRefresh (~> 3.7.5)
     - MKBaseModuleLibrary
     - MKCustomUIModule/View/MKTextField
-  - MKIotCloudManager (0.0.13):
-    - MKIotCloudManager/SDK (= 0.0.13)
-    - MKIotCloudManager/View (= 0.0.13)
-  - MKIotCloudManager/SDK (0.0.13):
-    - MKIotCloudManager/SDK/Config (= 0.0.13)
-    - MKIotCloudManager/SDK/MKNetwork (= 0.0.13)
-    - MKIotCloudManager/SDK/NetworkService (= 0.0.13)
-  - MKIotCloudManager/SDK/Config (0.0.13)
-  - MKIotCloudManager/SDK/MKNetwork (0.0.13):
-    - MKBaseModuleLibrary
-    - MKIotCloudManager/SDK/Config
-  - MKIotCloudManager/SDK/NetworkService (0.0.13):
-    - MKBaseModuleLibrary
-    - MKIotCloudManager/SDK/Config
-    - MKIotCloudManager/SDK/MKNetwork
-  - MKIotCloudManager/View (0.0.13):
-    - MKIotCloudManager/View/AccountLoginAlertView (= 0.0.13)
-    - MKIotCloudManager/View/ExitAccountAlertView (= 0.0.13)
-  - MKIotCloudManager/View/AccountLoginAlertView (0.0.13):
+  - MKIotDMApp/LoginManager (0.1.0):
+    - HHTransition
+    - MKIotDMApp/Network
+    - MLInputDodger
+  - MKIotDMApp/Network (0.1.0):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-  - MKIotCloudManager/View/ExitAccountAlertView (0.0.13):
-    - MKBaseModuleLibrary
-    - MKCustomUIModule
-  - MKLoRaWAN-BG (1.1.6):
-    - MKLoRaWAN-BG/ConnectModule (= 1.1.6)
-    - MKLoRaWAN-BG/CTMediator (= 1.1.6)
-    - MKLoRaWAN-BG/DatabaseManager (= 1.1.6)
-    - MKLoRaWAN-BG/Expand (= 1.1.6)
-    - MKLoRaWAN-BG/Functions (= 1.1.6)
-    - MKLoRaWAN-BG/LoginManager (= 1.1.6)
-    - MKLoRaWAN-BG/SDK (= 1.1.6)
-    - MKLoRaWAN-BG/Target (= 1.1.6)
-  - MKLoRaWAN-BG/ConnectModule (1.1.6):
+  - MKLoRaWAN-BG (1.1.7):
+    - MKLoRaWAN-BG/ConnectModule (= 1.1.7)
+    - MKLoRaWAN-BG/CTMediator (= 1.1.7)
+    - MKLoRaWAN-BG/DatabaseManager (= 1.1.7)
+    - MKLoRaWAN-BG/Expand (= 1.1.7)
+    - MKLoRaWAN-BG/Functions (= 1.1.7)
+    - MKLoRaWAN-BG/SDK (= 1.1.7)
+    - MKLoRaWAN-BG/Target (= 1.1.7)
+  - MKLoRaWAN-BG/ConnectModule (1.1.7):
     - MKBaseModuleLibrary
     - MKLoRaWAN-BG/SDK
-  - MKLoRaWAN-BG/CTMediator (1.1.6):
+  - MKLoRaWAN-BG/CTMediator (1.1.7):
     - CTMediator
     - MKBaseModuleLibrary
-  - MKLoRaWAN-BG/DatabaseManager (1.1.6):
+  - MKLoRaWAN-BG/DatabaseManager (1.1.7):
     - FMDB
     - MKBaseModuleLibrary
-  - MKLoRaWAN-BG/Expand (1.1.6):
+  - MKLoRaWAN-BG/Expand (1.1.7):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-  - MKLoRaWAN-BG/Functions (1.1.6):
+  - MKLoRaWAN-BG/Functions (1.1.7):
     - HHTransition
     - MKBaseModuleLibrary
     - MKCustomUIModule
+    - MKIotDMApp/LoginManager
     - MKLoRaWAN-BG/ConnectModule
     - MKLoRaWAN-BG/CTMediator
     - MKLoRaWAN-BG/DatabaseManager
     - MKLoRaWAN-BG/Expand
-    - MKLoRaWAN-BG/LoginManager
     - MKLoRaWAN-BG/SDK
     - MLInputDodger
-    - NordicDFU
-  - MKLoRaWAN-BG/LoginManager (1.1.6):
-    - MKIotCloudManager
-  - MKLoRaWAN-BG/SDK (1.1.6):
+    - NordicDFU (= 4.16.0)
+  - MKLoRaWAN-BG/SDK (1.1.7):
     - MKBaseBleModule
-  - MKLoRaWAN-BG/Target (1.1.6):
+  - MKLoRaWAN-BG/Target (1.1.7):
     - MKLoRaWAN-BG/Functions
   - MLInputDodger (1.5.2)
-  - NordicDFU (4.17.0):
-    - ZIPFoundation (= 0.9.20)
+  - NordicDFU (4.16.0):
+    - ZIPFoundation (= 0.9.19)
   - SSZipArchive (2.4.3)
   - Toast (4.1.1)
-  - ZIPFoundation (0.9.20)
+  - ZIPFoundation (0.9.19)
 
 DEPENDENCIES:
   - MKLoRaWAN-BG (from `../`)
 
 SPEC REPOS:
+  https://github.com/lovexiaoxia/MOKO-Specs.git:
+    - MKIotDMApp
   trunk:
     - CircleProgressBar
     - CTMediator
@@ -531,7 +513,6 @@ SPEC REPOS:
     - MKBaseBleModule
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKIotCloudManager
     - MLInputDodger
     - NordicDFU
     - SSZipArchive
@@ -553,14 +534,14 @@ SPEC CHECKSUMS:
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
-  MKIotCloudManager: 42c48390291e8293df22a8b16f6781fb634ac2ac
-  MKLoRaWAN-BG: 3a6ac8ad0d87e6a70c612f76f02896906f281e5d
+  MKIotDMApp: 9b9e0ec6f10ce220384a82b0eaf1607be488c209
+  MKLoRaWAN-BG: 6946d6b6bdf21c18c2a382b87fe3b9588f7ee156
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
-  NordicDFU: a9b14cc3f36c85f9056182d9e8f5ec2ada0d2156
+  NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
-  ZIPFoundation: dfd3d681c4053ff7e2f7350bc4e53b5dba3f5351
+  ZIPFoundation: b8c29ea7ae353b309bc810586181fd073cb3312c
 
-PODFILE CHECKSUM: 6c02876aed46dcfebcb2cd859a53fb0ddf808fb3
+PODFILE CHECKSUM: cb16bd843d0b69d9aeed680993b6957ab2dfdb17
 
 COCOAPODS: 1.16.2
