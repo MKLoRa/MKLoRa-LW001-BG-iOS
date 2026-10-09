@@ -22,6 +22,8 @@
 #import "MKTextButtonCell.h"
 #import "MKTableSectionLineHeader.h"
 
+#import "MKBGConnectModel.h"
+
 #import "MKBGNormalAdopter.h"
 
 #import "MKBGGpsPositionDataModel.h"
@@ -49,6 +51,10 @@ MKTextButtonCellDelegate>
 @property (nonatomic, strong)NSMutableArray *section6List;
 
 @property (nonatomic, strong)NSMutableArray *section7List;
+
+@property (nonatomic, strong)NSMutableArray *section8List;
+
+@property (nonatomic, strong)NSMutableArray *section9List;
 
 @property (nonatomic, strong)NSMutableArray *sectionHeaderList;
 
@@ -87,6 +93,10 @@ MKTextButtonCellDelegate>
         MKTextSwitchCellModel *cellModel = self.section7List[indexPath.row];
         return [cellModel cellHeightWithContentWidth:kViewWidth];
     }
+    if (indexPath.section == 9) {
+        MKTextSwitchCellModel *cellModel = self.section9List[indexPath.row];
+        return [cellModel cellHeightWithContentWidth:kViewWidth];
+    }
     return 44.f;
 }
 
@@ -105,7 +115,7 @@ MKTextButtonCellDelegate>
 
 #pragma mark - UITableViewDataSource
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 8;
+    return 10;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -130,7 +140,16 @@ MKTextButtonCellDelegate>
     if (section == 6) {
         return self.section6List.count;
     }
-    return self.section7List.count;
+    if (section == 7) {
+        return self.section7List.count;
+    }
+    if (section == 8) {
+        return ([[MKBGConnectModel shared] firmwareVersion2016] ? self.section8List.count : 0);
+    }
+    if (section == 9) {
+        return ([[MKBGConnectModel shared] firmwareVersion2016] ? self.section9List.count : 0);
+    }
+    return 0;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -176,8 +195,20 @@ MKTextButtonCellDelegate>
         cell.delegate = self;
         return cell;
     }
+    if (indexPath.section == 7) {
+        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
+        cell.dataModel = self.section7List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
+    if (indexPath.section == 8) {
+        MKTextButtonCell *cell = [MKTextButtonCell initCellWithTableView:tableView];
+        cell.dataModel = self.section8List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
     MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
-    cell.dataModel = self.section7List[indexPath.row];
+    cell.dataModel = self.section9List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -271,6 +302,13 @@ MKTextButtonCellDelegate>
         self.dataModel.extremeMode = isOn;
         return;
     }
+    if (index == 2) {
+        //Altitude Data Report
+        MKTextSwitchCellModel *cellModel = self.section9List[0];
+        cellModel.isOn = isOn;
+        self.dataModel.altitudeDataReport = isOn;
+        return;
+    }
 }
 
 #pragma mark - MKTextButtonCellDelegate
@@ -293,6 +331,13 @@ MKTextButtonCellDelegate>
         MKTextButtonCellModel *cellModel = self.section5List[0];
         cellModel.dataListIndex = dataListIndex;
         self.dataModel.gpsMode = dataListIndex;
+        return;
+    }
+    if (index == 2) {
+        //GPS Fix Mechanism
+        MKTextButtonCellModel *cellModel = self.section8List[0];
+        cellModel.dataListIndex = dataListIndex;
+        self.dataModel.mechanism = dataListIndex;
         return;
     }
 }
@@ -336,6 +381,8 @@ MKTextButtonCellDelegate>
     [self loadSection5Datas];
     [self loadSection6Datas];
     [self loadSection7Datas];
+    [self loadSection8Datas];
+    [self loadSection9Datas];
         
     [self.tableView reloadData];
 }
@@ -442,6 +489,7 @@ MKTextButtonCellDelegate>
     cellModel.dataListIndex = self.dataModel.fixMode;
     [self.section4List addObject:cellModel];
 }
+
 - (void)loadSection5Datas {
     MKTextButtonCellModel *cellModel = [[MKTextButtonCellModel alloc] init];
     cellModel.index = 1;
@@ -474,6 +522,23 @@ MKTextButtonCellDelegate>
     cellModel.noteMsgColor = RGBCOLOR(102, 102, 102);
     cellModel.isOn = self.dataModel.extremeMode;
     [self.section7List addObject:cellModel];
+}
+
+- (void)loadSection8Datas {
+    MKTextButtonCellModel *cellModel = [[MKTextButtonCellModel alloc] init];
+    cellModel.index = 2;
+    cellModel.msg = @"GPS Fix Mechanism";
+    cellModel.dataList = @[@"Time Priority",@"Accuracy Priority"];
+    cellModel.dataListIndex = self.dataModel.mechanism;
+    [self.section8List addObject:cellModel];
+}
+
+- (void)loadSection9Datas {
+    MKTextSwitchCellModel *cellModel = [[MKTextSwitchCellModel alloc] init];
+    cellModel.index = 2;
+    cellModel.msg = @"Altitude Data Report";
+    cellModel.isOn = self.dataModel.altitudeDataReport;
+    [self.section9List addObject:cellModel];
 }
 
 #pragma mark - UI
@@ -556,10 +621,24 @@ MKTextButtonCellDelegate>
     return _section7List;
 }
 
+- (NSMutableArray *)section8List {
+    if (!_section8List) {
+        _section8List = [NSMutableArray array];
+    }
+    return _section8List;
+}
+
+- (NSMutableArray *)section9List {
+    if (!_section9List) {
+        _section9List = [NSMutableArray array];
+    }
+    return _section9List;
+}
+
 - (NSMutableArray *)sectionHeaderList {
     if (!_sectionHeaderList) {
         _sectionHeaderList = [NSMutableArray array];
-        [_sectionHeaderList addObjectsFromArray:[MKBGNormalAdopter loadSectionHeaderListWithNumber:8]];
+        [_sectionHeaderList addObjectsFromArray:[MKBGNormalAdopter loadSectionHeaderListWithNumber:10]];
     }
     return _sectionHeaderList;
 }

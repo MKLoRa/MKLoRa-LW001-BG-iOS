@@ -937,6 +937,27 @@
                    failedBlock:failedBlock];
 }
 
++ (void)bg_configGPSFixMechanism:(mk_bg_GPSFixMechanism)mechanism
+                        sucBlock:(void (^)(void))sucBlock
+                     failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:mechanism byteLen:1];
+    NSString *commandString = [@"ed015401" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_bg_taskConfigGPSFixMechanismOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)bg_configAltitudeDataReportStatus:(BOOL)isOn
+                                 sucBlock:(void (^)(void))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed01550101" : @"ed01550100");
+    [self configDataWithTaskID:mk_bg_taskConfigAltitudeDataReportStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
 #pragma mark ****************************************设备lorawan信息设置************************************************
 
 + (void)bg_configRegion:(mk_bg_loraWanRegion)region

@@ -638,6 +638,22 @@
                  failedBlock:failedBlock];
 }
 
++ (void)bg_readGPSFixMechanismWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bg_taskReadGPSFixMechanismOperation
+                     cmdFlag:@"54"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)bg_readAltitudeDataReportStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bg_taskReadAltitudeDataReportStatusOperation
+                     cmdFlag:@"55"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 #pragma mark ****************************************设备LoRa参数读取************************************************
 
 + (void)bg_readLorawanRegionWithSucBlock:(void (^)(id returnData))sucBlock

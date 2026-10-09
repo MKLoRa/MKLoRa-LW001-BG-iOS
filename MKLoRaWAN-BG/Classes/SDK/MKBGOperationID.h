@@ -96,6 +96,8 @@ typedef NS_ENUM(NSInteger, mk_bg_taskOperationID) {
     mk_bg_taskReadGpsAdingAccuracyOperation,        //读取GPS辅助定位精度
     mk_bg_taskReadGpsAidingTimeOperation,           //读取GPS辅助定位超时时间
     mk_bg_taskReadGpsExtremeModeStatusOperation,    //读取GPS上传数据类型
+    mk_bg_taskReadGPSFixMechanismOperation,         //读取GPS定位结束机制
+    mk_bg_taskReadAltitudeDataReportStatusOperation,//读取上报海拔高度开关
     
 #pragma mark - 设备LoRa参数读取
     mk_bg_taskReadLorawanRegionOperation,       //读取LoRaWAN频段
@@ -221,6 +223,8 @@ typedef NS_ENUM(NSInteger, mk_bg_taskOperationID) {
     mk_bg_taskConfigGpsAdingAccuracyOperation,          //配置GPS辅助定位精度
     mk_bg_taskConfigGpsAidingTimeOperation,             //配置GPS辅助定位超时时间
     mk_bg_taskConfigGpsExtremeModeStatusOperation,      //配置GPS上传数据类型
+    mk_bg_taskConfigGPSFixMechanismOperation,           //配置GPS定位结束机制
+    mk_bg_taskConfigAltitudeDataReportStatusOperation,  //配置上报海拔高度开关
     
 #pragma mark - 设备LoRa参数配置
     mk_bg_taskConfigRegionOperation,                    //配置LoRaWAN的region

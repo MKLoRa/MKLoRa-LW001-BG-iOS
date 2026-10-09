@@ -12,6 +12,8 @@
 #import "NSObject+MKModel.h"
 #import "NSString+MKAdd.h"
 
+#import "MKBGConnectModel.h"
+
 #import "MKBGInterface.h"
 #import "MKBGInterface+MKBGConfig.h"
 
@@ -79,6 +81,16 @@
             [self operationFailedBlockWithMsg:@"Read Extreme mode Error" block:failedBlock];
             return;
         }
+        if ([[MKBGConnectModel shared] firmwareVersion2016]) {
+            if (![self readGPSFixMechanism]) {
+                [self operationFailedBlockWithMsg:@"Read GPS Fix Mechanism Error" block:failedBlock];
+                return;
+            }
+            if (![self readAltitudeDataReportStatus]) {
+                [self operationFailedBlockWithMsg:@"Read Altitude Data Report Status Error" block:failedBlock];
+                return;
+            }
+        }
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -144,6 +156,16 @@
         if (![self configExtremeMode]) {
             [self operationFailedBlockWithMsg:@"Config Extreme mode Error" block:failedBlock];
             return;
+        }
+        if ([[MKBGConnectModel shared] firmwareVersion2016]) {
+            if (![self configGPSFixMechanism]) {
+                [self operationFailedBlockWithMsg:@"Config GPS Fix Mechanism Error" block:failedBlock];
+                return;
+            }
+            if (![self configAltitudeDataReportStatus]) {
+                [self operationFailedBlockWithMsg:@"Config Altitude Data Report Status Error" block:failedBlock];
+                return;
+            }
         }
         moko_dispatch_main_safe(^{
             if (sucBlock) {
@@ -479,6 +501,57 @@
     return success;
 }
 
+- (BOOL)readGPSFixMechanism {
+    __block BOOL success = NO;
+    [MKBGInterface bg_readGPSFixMechanismWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.mechanism = [returnData[@"result"][@"mechanism"] integerValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)configGPSFixMechanism {
+    __block BOOL success = NO;
+    [MKBGInterface bg_configGPSFixMechanism:self.mechanism sucBlock:^{
+        success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readAltitudeDataReportStatus {
+    __block BOOL success = NO;
+    [MKBGInterface bg_readAltitudeDataReportStatusWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.altitudeDataReport = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)configAltitudeDataReportStatus {
+    __block BOOL success = NO;
+    [MKBGInterface bg_configAltitudeDataReportStatus:self.altitudeDataReport sucBlock:^{
+        success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+#pragma mark - private method
 - (BOOL)validParams {
     if (!ValidStr(self.coldStardTime) || [self.coldStardTime integerValue] < 3 || [self.coldStardTime integerValue] > 15) {
         return NO;

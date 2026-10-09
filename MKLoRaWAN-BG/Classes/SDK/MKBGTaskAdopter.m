@@ -797,6 +797,19 @@
             @"extremeMode":@(extremeMode),
         };
         operationID = mk_bg_taskReadGpsExtremeModeStatusOperation;
+    }else if ([cmd isEqualToString:@"54"]) {
+        //读取GPS定位结束机制
+        resultDic = @{
+            @"mechanism":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_bg_taskReadGPSFixMechanismOperation;
+    }else if ([cmd isEqualToString:@"55"]) {
+        //读取上报海拔高度开关
+        BOOL isOn = [content isEqualToString:@"01"];
+        resultDic = @{
+            @"isOn":@(isOn),
+        };
+        operationID = mk_bg_taskReadAltitudeDataReportStatusOperation;
     }else if ([cmd isEqualToString:@"60"]) {
         //读取LoRaWAN频段
         resultDic = @{
@@ -1268,6 +1281,12 @@
     }else if ([cmd isEqualToString:@"53"]) {
         //配置GPS上传数据类型
         operationID = mk_bg_taskConfigGpsExtremeModeStatusOperation;
+    }else if ([cmd isEqualToString:@"54"]) {
+        //配置GPS定位结束机制
+        operationID = mk_bg_taskConfigGPSFixMechanismOperation;
+    }else if ([cmd isEqualToString:@"55"]) {
+        //配置上报海拔高度开关
+        operationID = mk_bg_taskConfigAltitudeDataReportStatusOperation;
     }else if ([cmd isEqualToString:@"60"]) {
         //region
         operationID = mk_bg_taskConfigRegionOperation;

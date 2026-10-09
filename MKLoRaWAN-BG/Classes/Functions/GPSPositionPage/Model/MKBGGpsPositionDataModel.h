@@ -51,6 +51,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)BOOL extremeMode;
 
+/// 0: Time Priority 1: Accuracy Priority
+@property (nonatomic, assign)NSInteger mechanism;
+
+@property (nonatomic, assign)BOOL altitudeDataReport;
+
 - (void)readWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 - (void)configWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;

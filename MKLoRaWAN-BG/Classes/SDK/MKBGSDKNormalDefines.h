@@ -142,6 +142,11 @@ typedef NS_ENUM(NSInteger, mk_bg_OnOffMethod) {
     mk_bg_OnOffMethod_continuousApproach,
 };
 
+typedef NS_ENUM(NSInteger, mk_bg_GPSFixMechanism) {
+    mk_bg_GPSFixMechanism_timePriority,
+    mk_bg_GPSFixMechanism_accuracyPriority,
+};
+
 #pragma mark - Protocol
 
 @protocol mk_bg_BLEFilterRawDataProtocol <NSObject>

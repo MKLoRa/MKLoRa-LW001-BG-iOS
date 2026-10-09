@@ -512,6 +512,22 @@ NS_ASSUME_NONNULL_BEGIN
                              sucBlock:(void (^)(void))sucBlock
                           failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Configure GPS Fix Mechanism.(V2.0.16 Or later)
+/// @param mechanism mechanism
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bg_configGPSFixMechanism:(mk_bg_GPSFixMechanism)mechanism
+                        sucBlock:(void (^)(void))sucBlock
+                     failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Configure Altitude Data Report.(V2.0.16 Or later)
+/// @param isOn isOn
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bg_configAltitudeDataReportStatus:(BOOL)isOn
+                                 sucBlock:(void (^)(void))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock;
+
 #pragma mark ****************************************设备lorawan信息设置************************************************
 
 /// Configure the region information of LoRaWAN.

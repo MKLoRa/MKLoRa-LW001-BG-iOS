@@ -622,6 +622,18 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)bg_readGpsExtremeModeStatusWithSucBlock:(void (^)(id returnData))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Read GPS Fix Mechanism.(V2.0.16 Or later)
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bg_readGPSFixMechanismWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Read Altitude Data Report.(V2.0.16 Or later)
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bg_readAltitudeDataReportStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock;
+
 #pragma mark ****************************************设备LoRa参数读取************************************************
 
 /// Read the region information of LoRaWAN.

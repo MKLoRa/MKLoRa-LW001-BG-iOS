@@ -19,7 +19,10 @@
 #import "MKHudManager.h"
 #import "MKTextFieldCell.h"
 #import "MKTextSwitchCell.h"
+#import "MKTextButtonCell.h"
 #import "MKTableSectionLineHeader.h"
+
+#import "MKBGConnectModel.h"
 
 #import "MKBGNormalAdopter.h"
 
@@ -28,13 +31,18 @@
 @interface MKBGLGpsFixController ()<UITableViewDelegate,
 UITableViewDataSource,
 MKTextFieldCellDelegate,
-mk_textSwitchCellDelegate>
+mk_textSwitchCellDelegate,
+MKTextButtonCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
 @property (nonatomic, strong)NSMutableArray *section0List;
 
 @property (nonatomic, strong)NSMutableArray *section1List;
+
+@property (nonatomic, strong)NSMutableArray *section2List;
+
+@property (nonatomic, strong)NSMutableArray *section3List;
 
 @property (nonatomic, strong)NSMutableArray *sectionHeaderList;
 
@@ -86,7 +94,7 @@ mk_textSwitchCellDelegate>
 
 #pragma mark - UITableViewDataSource
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 2;
+    return self.sectionHeaderList.count;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -95,6 +103,12 @@ mk_textSwitchCellDelegate>
     }
     if (section == 1) {
         return self.section1List.count;
+    }
+    if (section == 2) {
+        return ([[MKBGConnectModel shared] firmwareVersion2016] ? self.section2List.count : 0);
+    }
+    if (section == 3) {
+        return ([[MKBGConnectModel shared] firmwareVersion2016] ? self.section3List.count : 0);
     }
     return 0;
 }
@@ -106,8 +120,20 @@ mk_textSwitchCellDelegate>
         cell.delegate = self;
         return cell;
     }
+    if (indexPath.section == 1) {
+        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
+        cell.dataModel = self.section1List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
+    if (indexPath.section == 2) {
+        MKTextButtonCell *cell = [MKTextButtonCell initCellWithTableView:tableView];
+        cell.dataModel = self.section2List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
     MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
-    cell.dataModel = self.section1List[indexPath.row];
+    cell.dataModel = self.section3List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -154,6 +180,30 @@ mk_textSwitchCellDelegate>
         self.dataModel.extremeMode = isOn;
         return;
     }
+    if (index == 1) {
+        //Altitude Data Report
+        MKTextSwitchCellModel *cellModel = self.section3List[0];
+        cellModel.isOn = isOn;
+        self.dataModel.altitudeDataReport = isOn;
+        return;
+    }
+}
+
+#pragma mark - MKTextButtonCellDelegate
+/// 右侧按钮点击触发的回调事件
+/// @param index 当前cell所在的index
+/// @param dataListIndex 点击按钮选中的dataList里面的index
+/// @param value dataList[dataListIndex]
+- (void)mk_loraTextButtonCellSelected:(NSInteger)index
+                        dataListIndex:(NSInteger)dataListIndex
+                                value:(NSString *)value {
+    if (index == 0) {
+        //GPS Fix Mechanism
+        self.dataModel.mechanism = dataListIndex;
+        MKTextButtonCellModel *cellModel = self.section2List[0];
+        cellModel.dataListIndex = dataListIndex;
+        return;
+    }
 }
 
 #pragma mark - interface
@@ -189,6 +239,8 @@ mk_textSwitchCellDelegate>
 - (void)loadSectionDatas {
     [self loadSection0Datas];
     [self loadSection1Datas];
+    [self loadSection2Datas];
+    [self loadSection3Datas];
         
     [self.tableView reloadData];
 }
@@ -235,6 +287,22 @@ mk_textSwitchCellDelegate>
     [self.section1List addObject:cellModel];
 }
 
+- (void)loadSection2Datas {
+    MKTextButtonCellModel *cellModel = [[MKTextButtonCellModel alloc] init];
+    cellModel.index = 0;
+    cellModel.dataList = @[@"Time Priority",@"Accuracy Priority"];
+    cellModel.dataListIndex = self.dataModel.mechanism;
+    [self.section2List addObject:cellModel];
+}
+
+- (void)loadSection3Datas {
+    MKTextSwitchCellModel *cellModel = [[MKTextSwitchCellModel alloc] init];
+    cellModel.index = 1;
+    cellModel.msg = @"Altitude Data Report";
+    cellModel.isOn = self.dataModel.altitudeDataReport;
+    [self.section3List addObject:cellModel];
+}
+
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"GPS Fix";
@@ -273,10 +341,24 @@ mk_textSwitchCellDelegate>
     return _section1List;
 }
 
+- (NSMutableArray *)section2List {
+    if (!_section2List) {
+        _section2List = [NSMutableArray array];
+    }
+    return _section2List;
+}
+
+- (NSMutableArray *)section3List {
+    if (!_section3List) {
+        _section3List = [NSMutableArray array];
+    }
+    return _section3List;
+}
+
 - (NSMutableArray *)sectionHeaderList {
     if (!_sectionHeaderList) {
         _sectionHeaderList = [NSMutableArray array];
-        [_sectionHeaderList addObjectsFromArray:[MKBGNormalAdopter loadSectionHeaderListWithNumber:2]];
+        [_sectionHeaderList addObjectsFromArray:[MKBGNormalAdopter loadSectionHeaderListWithNumber:4]];
     }
     return _sectionHeaderList;
 }

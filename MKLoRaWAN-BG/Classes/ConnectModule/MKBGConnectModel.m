@@ -92,6 +92,36 @@
     return NO;
 }
 
+- (BOOL)firmwareVersion2016 {
+    if (!ValidStr(self.firmware)) {
+        return NO;
+    }
+    NSString *tempVersion = [self.firmware stringByReplacingOccurrencesOfString:@"V" withString:@""];
+    tempVersion = [tempVersion stringByReplacingOccurrencesOfString:@" " withString:@""];
+    NSArray *versionList = [tempVersion componentsSeparatedByString:@"."];
+    if (!ValidArray(versionList) || versionList.count != 3) {
+        return NO;
+    }
+    NSInteger highVersion = [versionList[0] integerValue];
+    if (highVersion > 2) {
+        return YES;
+    }
+    if (highVersion < 2) {
+        return NO;
+    }
+    // highVersion == 2
+    NSInteger centerVersion = [versionList[1] integerValue];
+    if (centerVersion > 0) {
+        return YES;
+    }
+    // highVersion == 2 && centerVersion == 0
+    NSInteger lowVersion = [versionList[2] integerValue];
+    if (lowVersion >= 16) {
+        return YES;
+    }
+    return NO;
+}
+
 #pragma mark - interface
 - (NSDictionary *)connectDevice:(CBPeripheral *)peripheral password:(NSString *)password {
     __block NSDictionary *connectResult = @{};

@@ -52,6 +52,13 @@ typedef NS_ENUM(NSInteger, bg_connectDeviceType) {
  */
 - (BOOL)firmwareVersion107;
 
+/// 判断设备固件版本是否是V2.0.16以上，V2.0.16新增功能如下
+/*
+ 1、GPS定位结束机制功能
+ 2、上报海拔高度开关功能
+ */
+- (BOOL)firmwareVersion2016;
+
 @end
 
 NS_ASSUME_NONNULL_END
