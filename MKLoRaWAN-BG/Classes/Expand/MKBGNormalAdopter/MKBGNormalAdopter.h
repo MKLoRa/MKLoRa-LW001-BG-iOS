@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import <MKCustomUIModule/MKTableSectionLineHeader.h>
+#import "MKTableSectionLineHeader.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
