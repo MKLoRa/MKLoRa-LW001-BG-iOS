@@ -20,7 +20,6 @@
 		6003F5BA195388D20070C39A /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6003F5B8195388D20070C39A /* InfoPlist.strings */; };
 		6003F5BC195388D20070C39A /* Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 6003F5BB195388D20070C39A /* Tests.m */; };
 		71719F9F1E33DC2100824A3D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 71719F9D1E33DC2100824A3D /* LaunchScreen.storyboard */; };
-		CE21682E58647BE083F516B2 /* Pods_MKLoRaWAN_BG_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4E4261F82E21F2A981107E74 /* Pods_MKLoRaWAN_BG_Example.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,7 +36,6 @@
 		009B23123063C760007A3DFE /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
 		009B23133063C760007A3DFE /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
 		2A1E5D9086420A336B7C7293 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
-		4E4261F82E21F2A981107E74 /* Pods_MKLoRaWAN_BG_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MKLoRaWAN_BG_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6003F58A195388D20070C39A /* MKLoRaWAN-BG_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MKLoRaWAN-BG_Example.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		6003F58D195388D20070C39A /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		6003F58F195388D20070C39A /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -54,10 +52,7 @@
 		6003F5BB195388D20070C39A /* Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests.m; sourceTree = "<group>"; };
 		606FC2411953D9B200FFA9A0 /* Tests-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Tests-Prefix.pch"; sourceTree = "<group>"; };
 		64518FB554FCE577C8423DFC /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
-		65AB8A7A19553BD6A8A58B60 /* Pods-MKLoRaWAN-BG_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MKLoRaWAN-BG_Example.debug.xcconfig"; path = "Target Support Files/Pods-MKLoRaWAN-BG_Example/Pods-MKLoRaWAN-BG_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		71719F9E1E33DC2100824A3D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		CC446EE1D86A9A1C531178E5 /* Pods-MKLoRaWAN-BG_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MKLoRaWAN-BG_Example.release.xcconfig"; path = "Target Support Files/Pods-MKLoRaWAN-BG_Example/Pods-MKLoRaWAN-BG_Example.release.xcconfig"; sourceTree = "<group>"; };
-		CEDE82C5B1AA68837ACA23D8 /* Pods-MKLoRaWAN-BG_Example.adhoc.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MKLoRaWAN-BG_Example.adhoc.xcconfig"; path = "Target Support Files/Pods-MKLoRaWAN-BG_Example/Pods-MKLoRaWAN-BG_Example.adhoc.xcconfig"; sourceTree = "<group>"; };
 		E79D4AD8EC54466167E7A88D /* MKLoRaWAN-BG.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = "MKLoRaWAN-BG.podspec"; path = "../MKLoRaWAN-BG.podspec"; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 /* End PBXFileReference section */
 
@@ -69,7 +64,6 @@
 				6003F590195388D20070C39A /* CoreGraphics.framework in Frameworks */,
 				6003F592195388D20070C39A /* UIKit.framework in Frameworks */,
 				6003F58E195388D20070C39A /* Foundation.framework in Frameworks */,
-				CE21682E58647BE083F516B2 /* Pods_MKLoRaWAN_BG_Example.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -121,7 +115,6 @@
 				6003F58F195388D20070C39A /* CoreGraphics.framework */,
 				6003F591195388D20070C39A /* UIKit.framework */,
 				6003F5AF195388D20070C39A /* XCTest.framework */,
-				4E4261F82E21F2A981107E74 /* Pods_MKLoRaWAN_BG_Example.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -183,9 +176,6 @@
 		E5A8496DA1CDFE919D6DD418 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				65AB8A7A19553BD6A8A58B60 /* Pods-MKLoRaWAN-BG_Example.debug.xcconfig */,
-				CC446EE1D86A9A1C531178E5 /* Pods-MKLoRaWAN-BG_Example.release.xcconfig */,
-				CEDE82C5B1AA68837ACA23D8 /* Pods-MKLoRaWAN-BG_Example.adhoc.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -197,15 +187,16 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6003F5BF195388D20070C39A /* Build configuration list for PBXNativeTarget "MKLoRaWAN-BG_Example" */;
 			buildPhases = (
-				177CEED218A178D3D7BA2DC2 /* [CP] Check Pods Manifest.lock */,
 				6003F586195388D20070C39A /* Sources */,
 				6003F587195388D20070C39A /* Frameworks */,
 				6003F588195388D20070C39A /* Resources */,
-				12A5052FE37E5AC827487F9B /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+			);
+			packageProductDependencies = (
+				AA0000000000000000000002 /* MKLoRaWAN-BG */,
 			);
 			name = "MKLoRaWAN-BG_Example";
 			productName = "MKLoRaWAN-BG";
@@ -264,6 +255,9 @@
 				6003F589195388D20070C39A /* MKLoRaWAN-BG_Example */,
 				6003F5AD195388D20070C39A /* MKLoRaWAN-BG_Tests */,
 			);
+			packageReferences = (
+				AA0000000000000000000001 /* XCLocalSwiftPackageReference ".." */,
+			);
 		};
 /* End PBXProject section */
 
@@ -289,66 +283,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		12A5052FE37E5AC827487F9B /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MKLoRaWAN-BG_Example/Pods-MKLoRaWAN-BG_Example-resources.sh",
-				"${PODS_CONFIGURATION_BUILD_DIR}/FMDB/FMDB_Privacy.bundle",
-				"${PODS_ROOT}/MJRefresh/MJRefresh/MJRefresh.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MJRefresh/MJRefresh.Privacy.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKBaseModuleLibrary/MKBaseModuleLibrary.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKCustomUIModule/MKCustomUIModule.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKIotDMApp/MKIotDMApp.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKLoRaWAN-BG/MKLoRaWAN-BG.bundle",
-				"${PODS_ROOT}/MLInputDodger/Classes/MLInputDodger.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/NordicDFU/NordicDFUPrivacyInfo.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/Toast/Toast.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/ZIPFoundation/ZIPFoundation_Privacy.bundle",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FMDB_Privacy.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MJRefresh.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MJRefresh.Privacy.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKBaseModuleLibrary.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKCustomUIModule.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKIotDMApp.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKLoRaWAN-BG.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MLInputDodger.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/NordicDFUPrivacyInfo.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Toast.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ZIPFoundation_Privacy.bundle",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MKLoRaWAN-BG_Example/Pods-MKLoRaWAN-BG_Example-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		177CEED218A178D3D7BA2DC2 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MKLoRaWAN-BG_Example-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -464,7 +398,6 @@
 		};
 		00A232A62D374BCB00C63073 /* adhoc */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CEDE82C5B1AA68837ACA23D8 /* Pods-MKLoRaWAN-BG_Example.adhoc.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = 2026100901;
@@ -612,7 +545,6 @@
 		};
 		6003F5C0195388D20070C39A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 65AB8A7A19553BD6A8A58B60 /* Pods-MKLoRaWAN-BG_Example.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = 2026100901;
@@ -633,7 +565,6 @@
 		};
 		6003F5C1195388D20070C39A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CC446EE1D86A9A1C531178E5 /* Pods-MKLoRaWAN-BG_Example.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = 2026100901;
@@ -729,6 +660,21 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+
+/* Begin XCLocalSwiftPackageReference section */
+		AA0000000000000000000001 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA0000000000000000000002 /* MKLoRaWAN-BG */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = "MKLoRaWAN-BG";
+		};
+/* End XCSwiftPackageProductDependency section */
+
 /* End XCConfigurationList section */
 	};
 	rootObject = 6003F582195388D10070C39A /* Project object */;

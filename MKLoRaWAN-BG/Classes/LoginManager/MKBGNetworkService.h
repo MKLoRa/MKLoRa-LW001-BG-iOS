@@ -7,35 +7,9 @@
 //
 
 #import "MKBaseService.h"
+#import "MKBGCreateLoRaDeviceModel.h"
 
 NS_ASSUME_NONNULL_BEGIN
-
-@interface MKBGCreateLoRaDeviceModel : NSObject
-
-@property (nonatomic, copy)NSString *macAddress;
-
-/// 是否是正式环境
-@property (nonatomic, assign)BOOL isHome;
-
-/// 网关ID，空或者八个字节
-@property (nonatomic, copy)NSString *gwId;
-
-/*
- 0:AS923
- 1:EU868
- 2:US915-0
- 3:US915-1
- 4:AU915-0
- 5:AU915-1
- */
-@property (nonatomic, assign)NSInteger region;
-
-/// 登录用户名
-@property (nonatomic, copy)NSString *username;
-
-- (NSDictionary *)params;
-
-@end
 
 @interface MKBGNetworkService : MKBaseService
 
