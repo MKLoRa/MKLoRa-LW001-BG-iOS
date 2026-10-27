@@ -1,1 +1,0 @@
-../Expand/MKBGNormalAdopter/MKBGNormalAdopter.h
