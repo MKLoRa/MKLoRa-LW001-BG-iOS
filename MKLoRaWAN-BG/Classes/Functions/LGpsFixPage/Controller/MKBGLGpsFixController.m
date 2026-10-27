@@ -290,6 +290,7 @@ MKTextButtonCellDelegate>
 - (void)loadSection2Datas {
     MKTextButtonCellModel *cellModel = [[MKTextButtonCellModel alloc] init];
     cellModel.index = 0;
+    cellModel.msg = @"GPS Fix Mechanism";
     cellModel.dataList = @[@"Time Priority",@"Accuracy Priority"];
     cellModel.dataListIndex = self.dataModel.mechanism;
     [self.section2List addObject:cellModel];
