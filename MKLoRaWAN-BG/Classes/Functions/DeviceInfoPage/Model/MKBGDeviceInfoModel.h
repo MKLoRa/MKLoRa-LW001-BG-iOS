@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaDeviceInfoPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKBGDeviceInfoModel : NSObject
+@interface MKBGDeviceInfoModel : NSObject<MKLoRaDeviceInfoPageProtocol>
 
 /**
  软件版本
@@ -27,8 +29,10 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @property (nonatomic, copy)NSString *hardware;
 
-/// 电池电压
-@property (nonatomic, copy)NSString *battery;
+/**
+ 电池电压，单位mV
+ */
+@property (nonatomic, copy)NSString *voltage;
 
 /**
  mac地址
@@ -46,12 +50,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy)NSString *manu;
 
 /// 开始读取设备信息
-/// @param onlyBattery 是否只读取电池电量
-/// @param sucBlock 成功回调
-/// @param failedBlock 失败回调
-- (void)startLoadSystemInformation:(BOOL)onlyBattery
-                          sucBlock:(void (^)(void))sucBlock
-                       failedBlock:(void (^)(NSError *error))failedBlock;
+- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 

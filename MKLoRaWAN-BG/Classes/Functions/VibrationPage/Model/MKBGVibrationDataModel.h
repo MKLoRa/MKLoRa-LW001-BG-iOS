@@ -8,19 +8,23 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaVibrationPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKBGVibrationDataModel : NSObject
+@interface MKBGVibrationDataModel : NSObject <MKLoRaVibrationPageProtocol>
 
-@property (nonatomic, assign)BOOL isOn;
+@property (nonatomic, assign) BOOL isOn;
 
-@property (nonatomic, copy)NSString *reportInterval;
+@property (nonatomic, copy) NSString *reportInterval;
 
-@property (nonatomic, copy)NSString *vibrationTimeout;
+@property (nonatomic, copy) NSString *vibrationTimeout;
 
-- (void)readWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
+@property (nonatomic, copy) NSString *vibrationThresholds;
 
-- (void)configWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
+- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
+
+- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 
