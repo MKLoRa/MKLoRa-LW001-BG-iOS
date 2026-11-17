@@ -8,6 +8,8 @@
 
 #import "MKBGAboutModel.h"
 
+#import "MKMacroDefines.h"
+
 @implementation MKBGAboutModel
 
 - (instancetype)init {
@@ -16,6 +18,14 @@
         self.firmwareLabel = @"FW Version:V2.0";
     }
     return self;
+}
+
+- (UIImage *)aboutIcon {
+    return LOADICON(@"MKLoRaWAN-BG", @"MKBGAboutModel", @"bg_aboutIcon.png");
+}
+
+- (UIImage *)bottomIcon {
+    return LOADICON(@"MKLoRaWAN-BG", @"MKBGAboutModel", @"bg_aboutBottomIcon.png");
 }
 
 @end

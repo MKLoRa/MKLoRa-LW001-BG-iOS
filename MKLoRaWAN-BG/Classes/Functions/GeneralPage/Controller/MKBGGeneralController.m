@@ -30,7 +30,9 @@
 #import "MKBGDeviceModeController.h"
 #import "MKBGAuxoliaryController.h"
 #import "MKBGBleSettingsController.h"
-#import "MKBGAxisSettingController.h"
+#import "MKLoRaAxisSettingController.h"
+
+#import "MKBGAxisSettingDataModel.h"
 
 @interface MKBGGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -118,7 +120,8 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 4 && indexPath.row == 0) {
         //3-Axis Setting
-        MKBGAxisSettingController *vc = [[MKBGAxisSettingController alloc] init];
+        MKLoRaAxisSettingController *vc = [[MKLoRaAxisSettingController alloc] init];
+        vc.protocol = [[MKBGAxisSettingDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
