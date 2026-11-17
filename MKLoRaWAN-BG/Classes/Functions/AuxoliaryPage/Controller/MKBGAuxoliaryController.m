@@ -23,8 +23,10 @@
 
 #import "MKBGDownlinkController.h"
 #import "MKBGVibrationController.h"
-#import "MKBGManDownController.h"
+#import "MKLoRaManDownController.h"
 #import "MKBGActiveStateController.h"
+
+#import "MKBGManDownDataModel.h"
 
 @interface MKBGAuxoliaryController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -71,7 +73,8 @@ mk_textSwitchCellDelegate>
     }
     if (indexPath.section == 0 && indexPath.row == 2) {
         //ManDown Detection
-        MKBGManDownController *vc = [[MKBGManDownController alloc] init];
+        MKLoRaManDownController *vc = [[MKLoRaManDownController alloc] init];
+        vc.protocol = [[MKBGManDownDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
