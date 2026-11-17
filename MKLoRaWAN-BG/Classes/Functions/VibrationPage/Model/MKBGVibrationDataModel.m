@@ -23,7 +23,7 @@
 
 @implementation MKBGVibrationDataModel
 
-- (void)readWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
+- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readVibrationDetection]) {
             [self operationFailedBlockWithMsg:@"Read Vibration Detection Error" block:failedBlock];
@@ -45,7 +45,7 @@
     });
 }
 
-- (void)configWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
+- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self checkParams]) {
             [self operationFailedBlockWithMsg:@"Opps！Save failed. Please check the input characters and try again." block:failedBlock];
@@ -168,6 +168,10 @@
 }
 
 #pragma mark - getter
+- (BOOL)hideShockThresholds {
+    return YES;
+}
+
 - (dispatch_semaphore_t)semaphore {
     if (!_semaphore) {
         _semaphore = dispatch_semaphore_create(0);

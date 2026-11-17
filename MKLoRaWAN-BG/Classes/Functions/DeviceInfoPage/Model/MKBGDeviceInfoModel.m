@@ -22,19 +22,11 @@
 
 @implementation MKBGDeviceInfoModel
 
-- (void)startLoadSystemInformation:(BOOL)onlyBattery
-                          sucBlock:(void (^)(void))sucBlock
-                       failedBlock:(void (^)(NSError *error))failedBlock {
+- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readBatteryPower]) {
             [self operationFailedBlockWithMsg:@"Read battery power error" block:failedBlock];
             return ;
-        }
-        if (onlyBattery) {
-            moko_dispatch_main_safe(^{
-                sucBlock();
-            });
-            return;
         }
         if (![self readMacAddress]) {
             [self operationFailedBlockWithMsg:@"Read mac address error" block:failedBlock];
@@ -72,7 +64,7 @@
     __block BOOL success = NO;
     [MKBGInterface bg_readBatteryLevelWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.battery = returnData[@"result"][@"batteryLevel"];
+        self.voltage = [NSString stringWithFormat:@"%ld",(long)[returnData[@"result"][@"batteryLevel"] integerValue]];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

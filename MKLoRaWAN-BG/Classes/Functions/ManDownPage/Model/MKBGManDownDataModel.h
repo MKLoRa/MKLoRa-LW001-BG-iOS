@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaManDownPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKBGManDownDataModel : NSObject
+@interface MKBGManDownDataModel : NSObject <MKLoRaManDownPageProtocol>
 
 @property (nonatomic, assign)BOOL isOn;
 
