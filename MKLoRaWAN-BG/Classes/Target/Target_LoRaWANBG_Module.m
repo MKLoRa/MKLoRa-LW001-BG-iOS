@@ -12,7 +12,9 @@
 
 #import "MKBGScanController.h"
 
-#import "MKBGAboutController.h"
+#import "MKLoRaAboutController.h"
+
+#import "MKBGAboutModel.h"
 
 @implementation Target_LoRaWANBG_Module
 
@@ -31,7 +33,9 @@
 
 /// 关于页面
 - (UIViewController *)Action_LoRaWANBG_Module_AboutController:(NSDictionary *)params {
-    return [[MKBGAboutController alloc] init];
+    MKLoRaAboutController *vc = [[MKLoRaAboutController alloc] init];
+    vc.protocol = [[MKBGAboutModel alloc] init];
+    return vc;
 }
 
 @end
