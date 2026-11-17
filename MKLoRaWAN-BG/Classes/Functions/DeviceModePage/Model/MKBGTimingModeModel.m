@@ -174,4 +174,13 @@
     return _readQueue;
 }
 
+
+- (NSInteger)maxPointList {
+    return 10;
+}
+
+- (NSArray<NSString *> *)strategyDataList {
+    return @[@"WIFI",@"BLE",@"GPS",@"WIFI+GPS",@"BLE+GPS",@"WIFI+BLE",@"WIFI+BLE+GPS"];
+}
+
 @end

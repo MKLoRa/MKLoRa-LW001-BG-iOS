@@ -93,7 +93,7 @@
     __block BOOL success = NO;
     [MKBGInterface bg_readLorawanReconnectIntervalWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.reconnectInterval = returnData[@"result"][@"interval"];
+        self.checkInterval = returnData[@"result"][@"interval"];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -104,7 +104,7 @@
 
 - (BOOL)configReconnectInterval {
     __block BOOL success = NO;
-    [MKBGInterface bg_configReconnectInterval:[self.reconnectInterval integerValue] sucBlock:^{
+    [MKBGInterface bg_configReconnectInterval:[self.checkInterval integerValue] sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -128,7 +128,7 @@
     if (!ValidStr(self.timeSyncInterval) || [self.timeSyncInterval integerValue] < 0 || [self.timeSyncInterval integerValue] > 255) {
         return NO;
     }
-    if (!ValidStr(self.reconnectInterval) || [self.reconnectInterval integerValue] < 0 || [self.reconnectInterval integerValue] > 30) {
+    if (!ValidStr(self.checkInterval) || [self.checkInterval integerValue] < 0 || [self.checkInterval integerValue] > 30) {
         return NO;
     }
     return YES;
@@ -148,5 +148,23 @@
     }
     return _readQueue;
 }
+
+
+- (BOOL)hideMessageType {
+    return YES;
+}
+
+- (NSString *)checkIntervalTitle {
+    return @"Reconnect Interval";
+}
+
+- (NSString *)checkIntervalPlaceholder {
+    return @"0~30";
+}
+
+- (NSString *)checkIntervalUnit {
+    return @"Days";
+}
+
 
 @end
