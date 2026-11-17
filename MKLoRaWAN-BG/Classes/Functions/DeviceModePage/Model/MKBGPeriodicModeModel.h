@@ -13,6 +13,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKBGPeriodicModeModel : NSObject<MKLoRaPeriodicModePageProtocol>
 
+@property (nonatomic, copy)NSArray<NSString *> *strategyDataList;
+
 @end
 
 NS_ASSUME_NONNULL_END

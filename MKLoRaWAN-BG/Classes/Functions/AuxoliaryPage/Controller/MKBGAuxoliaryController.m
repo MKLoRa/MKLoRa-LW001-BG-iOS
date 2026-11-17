@@ -21,8 +21,12 @@
 
 #import "MKBGInterface+MKBGConfig.h"
 
-#import "MKBGDownlinkController.h"
-#import "MKBGVibrationController.h"
+#import "MKLoRaDownlinkController.h"
+
+#import "MKBGDownlinkModel.h"
+#import "MKLoRaVibrationController.h"
+
+#import "MKBGVibrationDataModel.h"
 #import "MKLoRaManDownController.h"
 #import "MKBGActiveStateController.h"
 
@@ -61,13 +65,15 @@ mk_textSwitchCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //Downlink  For Position
-        MKBGDownlinkController *vc = [[MKBGDownlinkController alloc] init];
+        MKLoRaDownlinkController *vc = [[MKLoRaDownlinkController alloc] init];
+        vc.protocol = [[MKBGDownlinkModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //Vibration Detection
-        MKBGVibrationController *vc = [[MKBGVibrationController alloc] init];
+        MKLoRaVibrationController *vc = [[MKLoRaVibrationController alloc] init];
+        vc.protocol = [[MKBGVibrationDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

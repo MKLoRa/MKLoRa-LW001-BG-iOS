@@ -171,4 +171,8 @@
     return _readQueue;
 }
 
+- (NSArray<NSString *> *)strategyDataList {
+    return @[@"WIFI",@"BLE",@"GPS",@"WIFI+GPS",@"BLE+GPS",@"WIFI+BLE",@"WIFI+BLE+GPS"];
+}
+
 @end
