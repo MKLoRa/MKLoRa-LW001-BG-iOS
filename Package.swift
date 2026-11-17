@@ -54,7 +54,6 @@ let package = Package(
                 .headerSearchPath("Classes/DatabaseManager/LogDatabase"),
                 .headerSearchPath("Classes/DatabaseManager/SyncDatabase"),
                 .headerSearchPath("Classes/Expand/MKBGNormalAdopter"),
-                .headerSearchPath("Classes/Expand/Cell/TextButtonCell"),
                 .headerSearchPath("Classes/Functions/ActiveStatePage/Controller"),
                 .headerSearchPath("Classes/Functions/ActiveStatePage/Model"),
                 .headerSearchPath("Classes/Functions/AuxoliaryPage/Controller"),
