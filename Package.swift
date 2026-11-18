@@ -51,8 +51,6 @@ let package = Package(
                 .headerSearchPath("Classes/LoginManager"),
                 .headerSearchPath("Classes/SDK"),
                 .headerSearchPath("Classes/Target"),
-                .headerSearchPath("Classes/DatabaseManager/LogDatabase"),
-                .headerSearchPath("Classes/DatabaseManager/SyncDatabase"),
                 .headerSearchPath("Classes/Expand/MKBGNormalAdopter"),
                 .headerSearchPath("Classes/Functions/ActiveStatePage/Controller"),
                 .headerSearchPath("Classes/Functions/ActiveStatePage/Model"),
