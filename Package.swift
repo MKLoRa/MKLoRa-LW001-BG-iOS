@@ -68,8 +68,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/BroadcastSettingsPage/Controller"),
                 .headerSearchPath("Classes/Functions/BroadcastSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/BroadcastSettingsPage/View"),
-                .headerSearchPath("Classes/Functions/DebuggerPage/Controller"),
-                .headerSearchPath("Classes/Functions/DebuggerPage/View"),
                 .headerSearchPath("Classes/Functions/DeviceInfoPage/Controller"),
                 .headerSearchPath("Classes/Functions/DeviceInfoPage/Model"),
                 .headerSearchPath("Classes/Functions/DeviceModePage/Controller"),
