@@ -13,6 +13,13 @@
 #import "MKBGInterface.h"
 #import "MKBGInterface+MKBGConfig.h"
 
+#import "MKIDMLoginManager.h"
+#import "MKIDMNetWorkRequest.h"
+#import "MKIDMUrlDefinition.h"
+
+#import "MKBGConnectModel.h"
+#import "MKBGCreateLoRaDeviceModel.h"
+
 @implementation MKBGLoRaSettingConfigModel
 
 - (instancetype)init {
@@ -818,6 +825,76 @@
         _configModel = [[MKBGLoRaSettingConfigModel alloc] init];
     }
     return _configModel;
+}
+
+#pragma mark - MKLoRaFullSettingPageProtocol
+- (BOOL)supportClassType {
+    return self.configModel.supportClassType;
+}
+
+- (BOOL)supportMessageType {
+    return self.configModel.supportMessageType;
+}
+
+- (BOOL)supportServerPlatform {
+    return self.configModel.supportServerPlatform;
+}
+
+- (BOOL)supportMaxRetransmissionTimes {
+    return self.configModel.supportMaxRetransmissionTimes;
+}
+
+- (BOOL)supportADRACK {
+    return self.configModel.supportADRACK;
+}
+
+- (NSString *)mokoDevEUI {
+    NSString *macAddress = [[MKBGConnectModel shared].macAddress stringByReplacingOccurrencesOfString:@":" withString:@""];
+    NSString *eui = [NSString stringWithFormat:@"%@%@%@",[macAddress substringToIndex:6],@"FFFF",[macAddress substringFromIndex:6]];
+    return [eui uppercaseString];
+}
+
+- (NSString *)account {
+    return [MKIDMLoginManager sharedManager].userInfo[@"username"] ?: @"";
+}
+
+- (BOOL)isLoggedIn {
+    return [MKIDMLoginManager sharedManager].isLoggedIn;
+}
+
+- (void)showLoginFromViewController:(UIViewController *)viewController completion:(void (^)(void))completion {
+    [[MKIDMLoginManager sharedManager] showLoginFromViewController:viewController navigateToTabBar:NO completion:completion];
+}
+
+- (void)showLogoutFromViewController:(UIViewController *)viewController completion:(void (^)(void))completion {
+    [[MKIDMLoginManager sharedManager] showExitAlertFromViewController:viewController completion:completion];
+}
+
+- (void)addDeviceToCloudWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *))failedBlock {
+    MKBGCreateLoRaDeviceModel *createModel = [[MKBGCreateLoRaDeviceModel alloc] init];
+    createModel.macAddress = [MKBGConnectModel shared].macAddress;
+    createModel.gwId = self.gatewayEUI;
+    createModel.region = self.region;
+    createModel.username = self.account;
+
+    NSDictionary *params = [createModel params];
+    if (ValidStr(params[@"error"])) {
+        [self operationFailedBlockWithMsg:params[@"error"] block:failedBlock];
+        return;
+    }
+
+    NSString *urlString = MKIDMRequstUrl(@"/mqtt/lora/createLoraFromApp");
+    [[MKIDMNetWorkRequest shared] POST:urlString
+                            parameters:params
+                          successBlock:^(id returnData) {
+        if (sucBlock) {
+            sucBlock();
+        }
+    } failureBlock:^(NSError *error) {
+        if (failedBlock) {
+            failedBlock(error);
+        }
+    }];
 }
 
 @end
