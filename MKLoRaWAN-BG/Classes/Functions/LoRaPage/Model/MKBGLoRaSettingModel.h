@@ -8,6 +8,8 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaFullSettingPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
 @interface MKBGLoRaSettingConfigModel : NSObject
@@ -20,9 +22,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)BOOL supportMaxRetransmissionTimes;
 
+@property (nonatomic, assign)BOOL supportADRACK;
+
 @end
 
-@interface MKBGLoRaSettingModel : NSObject
+@interface MKBGLoRaSettingModel : NSObject <MKLoRaFullSettingPageProtocol>
 
 @property (nonatomic, strong, readonly)MKBGLoRaSettingConfigModel *configModel;
 
