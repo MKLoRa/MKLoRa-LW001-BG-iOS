@@ -15,6 +15,7 @@
 - (instancetype)init {
     if (self = [super init]) {
         self.appName = @"LW001-BG PRO";
+        self.appVersionLabel = @"APP Version:1.0.2";
         self.firmwareLabel = @"FW Version:V2.0";
     }
     return self;
