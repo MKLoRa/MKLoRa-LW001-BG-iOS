@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 
 #import "MKBGSDKNormalDefines.h"
+#import "MKLoRaMotionModePageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -28,7 +29,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-@interface MKBGMotionModeModel : NSObject
+@interface MKBGMotionModeModel : NSObject<MKLoRaMotionModePageProtocol>
 
 @property (nonatomic, assign)BOOL fixOnStart;
 
@@ -67,6 +68,21 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy)NSString *numberOfFixOnEnd;
 
 @property (nonatomic, copy)NSString *reportIntervalOnEnd;
+
+@property (nonatomic, assign)BOOL fixOnStationary;
+
+@property (nonatomic, copy)NSString *reportIntervalOnStationary;
+
+/*
+ 0:Wifi
+ 1:BLE
+ 2:GPS
+ 3:GPS+Wifi
+ 4:GPS+BLE
+ 5:BLE+Wifi
+ 6:GPS+BLE+Wifi
+ */
+@property (nonatomic, assign)NSInteger posStrategyOnStationary;
 
 @property (nonatomic, assign)NSInteger posStrategyOnEnd;
 

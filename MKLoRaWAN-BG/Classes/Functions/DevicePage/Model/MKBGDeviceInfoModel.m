@@ -12,6 +12,14 @@
 
 #import "MKBGInterface.h"
 
+#import "MKLoRaUpdateController.h"
+#import "MKLoRaDebuggerController.h"
+
+#import "MKBGUpdateModel.h"
+#import "MKBGDebuggerModel.h"
+#import "MKBGBatteryConsumptionController.h"
+#import "MKBGSelftestController.h"
+
 @interface MKBGDeviceInfoModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -56,6 +64,41 @@
             sucBlock();
         });
     });
+}
+
+#pragma mark - MKLoRaDeviceInfoPageProtocol
+
+- (BOOL)deviceInfoPageShouldHandleFirmwareTap {
+    MKLoRaUpdateController *vc = [[MKLoRaUpdateController alloc] init];
+    vc.protocol = [[MKBGUpdateModel alloc] init];
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+    return YES;
+}
+
+- (void)deviceInfoPageDidSelectBatteryConsumption {
+    MKBGBatteryConsumptionController *vc = [[MKBGBatteryConsumptionController alloc] init];
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)deviceInfoPageDidSelectDebuggerWithMacAddress:(NSString *)macAddress {
+    MKLoRaDebuggerController *vc = [[MKLoRaDebuggerController alloc] init];
+    MKBGDebuggerModel *debuggerModel = [[MKBGDebuggerModel alloc] init];
+    debuggerModel.macAddress = macAddress;
+    vc.protocol = debuggerModel;
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)deviceInfoPageDidTripleTap {
+    MKBGSelftestController *vc = [[MKBGSelftestController alloc] init];
+    [self.deviceInfoController.navigationController pushViewController:vc animated:YES];
+}
+
+- (BOOL)deviceInfoPageShouldObserveDFUNotification {
+    return YES;
+}
+
+- (nullable NSString *)deviceInfoPageStartDfuNotificationName {
+    return @"mk_bg_startDfuProcessNotification";
 }
 
 #pragma mark - interface

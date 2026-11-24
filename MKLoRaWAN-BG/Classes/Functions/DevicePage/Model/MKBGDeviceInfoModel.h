@@ -10,9 +10,14 @@
 
 #import "MKLoRaDeviceInfoPageProtocol.h"
 
+@class UIViewController;
+
 NS_ASSUME_NONNULL_BEGIN
 
 @interface MKBGDeviceInfoModel : NSObject<MKLoRaDeviceInfoPageProtocol>
+
+/// 当前展示设备信息的控制器（weak 持有），用于跳转子页面
+@property (nonatomic, weak)UIViewController *deviceInfoController;
 
 /**
  软件版本

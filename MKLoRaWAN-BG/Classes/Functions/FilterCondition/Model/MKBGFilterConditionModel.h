@@ -10,6 +10,8 @@
 
 #import "MKBGInterface+MKBGConfig.h"
 
+NS_ASSUME_NONNULL_BEGIN
+
 @interface MKBGFilterRawAdvDataModel : NSObject<mk_bg_BLEFilterRawDataProtocol>
 
 @property (nonatomic, copy)NSString *dataType;
@@ -25,8 +27,6 @@
 
 @end
 
-
-NS_ASSUME_NONNULL_BEGIN
 
 @interface MKBGFilterConditionModel : NSObject
 

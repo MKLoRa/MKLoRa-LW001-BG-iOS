@@ -35,7 +35,9 @@
 #import "MKBGSynDataModel.h"
 #import "MKBGIndicatorSettingsController.h"
 #import "MKBGOnOffSettingsController.h"
-#import "MKBGDeviceInfoController.h"
+#import "MKLoRaDeviceInfoController.h"
+
+#import "MKBGDeviceInfoModel.h"
 
 @interface MKBGDeviceController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -138,7 +140,10 @@ mk_textSwitchCellDelegate>
     }
     if (indexPath.section == 6 && indexPath.row == 0) {
         //Device Info
-        MKBGDeviceInfoController *vc = [[MKBGDeviceInfoController alloc] init];
+        MKLoRaDeviceInfoController *vc = [[MKLoRaDeviceInfoController alloc] init];
+        MKBGDeviceInfoModel *model = [[MKBGDeviceInfoModel alloc] init];
+        model.deviceInfoController = vc;
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
