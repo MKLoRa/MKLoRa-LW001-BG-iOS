@@ -190,6 +190,11 @@
     return 10;
 }
 
+#pragma mark - MKLoRaTimingModePageProtocol optional
+- (NSArray<NSString *> *)timePointMinuteGearList {
+    return @[@"00", @"15", @"30", @"45"];
+}
+
 - (NSArray<NSString *> *)strategyDataList {
     return @[@"WIFI",@"BLE",@"GPS",@"WIFI+GPS",@"BLE+GPS",@"WIFI+BLE",@"WIFI+BLE+GPS"];
 }
