@@ -1,5 +1,5 @@
 //
-//  MKBGAuxoliaryController.h
+//  MKBGAuxiliaryController.h
 //  MKLoRaWAN-BG_Example
 //
 //  Created by aa on 2021/5/25.
@@ -10,7 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKBGAuxoliaryController : MKBaseViewController
+@interface MKBGAuxiliaryController : MKBaseViewController
 
 @end
 

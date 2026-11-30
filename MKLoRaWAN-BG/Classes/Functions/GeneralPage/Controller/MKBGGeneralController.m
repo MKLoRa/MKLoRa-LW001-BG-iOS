@@ -28,7 +28,7 @@
 #import "MKBGGeneralDataModel.h"
 
 #import "MKBGDeviceModeController.h"
-#import "MKBGAuxoliaryController.h"
+#import "MKBGAuxiliaryController.h"
 #import "MKBGBleSettingsController.h"
 #import "MKLoRaAxisSettingController.h"
 
@@ -107,8 +107,8 @@ MKTextFieldCellDelegate>
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
-        //Auxoliary Operation
-        MKBGAuxoliaryController *vc = [[MKBGAuxoliaryController alloc] init];
+        //Auxiliary Operation
+        MKBGAuxiliaryController *vc = [[MKBGAuxiliaryController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

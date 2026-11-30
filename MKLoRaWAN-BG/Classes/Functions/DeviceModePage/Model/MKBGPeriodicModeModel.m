@@ -172,7 +172,7 @@
 }
 
 - (NSArray<NSString *> *)strategyDataList {
-    return @[@"WIFI",@"BLE",@"GPS",@"WIFI+GPS",@"BLE+GPS",@"WIFI+BLE",@"WIFI+BLE+GPS"];
+    return @[@"WIFI",@"BLE",@"GPS",@"WIFI+GPS",@"BLE+GPS",@"WIFI+BLE",@"WIFI+BLE+GPS",@"BLE&GPS"];
 }
 
 @end

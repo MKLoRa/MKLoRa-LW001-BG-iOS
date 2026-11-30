@@ -1,12 +1,12 @@
 //
-//  MKBGAuxoliaryController.m
+//  MKBGAuxiliaryController.m
 //  MKLoRaWAN-BG_Example
 //
 //  Created by aa on 2021/5/25.
 //  Copyright © 2021 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKBGAuxoliaryController.h"
+#import "MKBGAuxiliaryController.h"
 
 #import "Masonry.h"
 
@@ -32,7 +32,7 @@
 
 #import "MKBGManDownDataModel.h"
 
-@interface MKBGAuxoliaryController ()<UITableViewDelegate,
+@interface MKBGAuxiliaryController ()<UITableViewDelegate,
 UITableViewDataSource,
 mk_textSwitchCellDelegate>
 
@@ -44,10 +44,10 @@ mk_textSwitchCellDelegate>
 
 @end
 
-@implementation MKBGAuxoliaryController
+@implementation MKBGAuxiliaryController
 
 - (void)dealloc {
-    NSLog(@"MKBGAuxoliaryController销毁");
+    NSLog(@"MKBGAuxiliaryController销毁");
 }
 
 - (void)viewDidLoad {
